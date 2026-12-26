@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SteeringMembersCarousel } from "@/components/sections/SteeringMembersCarousel";
 
 interface Person {
   name: string;
@@ -60,32 +61,49 @@ const STEERING_MEMBERS: Person[] = [
 function PersonCard({
   person,
   className = "",
-  paddingClassName = "p-8",
+  paddingClassName = "p-5",
+  size = "large",
 }: {
   person: Person;
   className?: string;
   paddingClassName?: string;
+  size?: "large" | "medium" | "small";
 }) {
+  const nameSize = {
+    large: "text-base sm:text-lg",
+    medium: "text-sm sm:text-base",
+    small: "text-xs sm:text-sm",
+  }[size];
+  const roleSize = {
+    large: "text-xs sm:text-sm",
+    medium: "text-[11px] sm:text-xs",
+    small: "text-[10px] sm:text-[11px]",
+  }[size];
+
   return (
     <article
-      className={`flex flex-col gap-6 border border-ink/10 bg-surface-light ${paddingClassName} ${className}`}
+      className={`flex h-full min-w-0 flex-col gap-3 border border-ink/10 bg-surface-light ${paddingClassName} ${className}`}
     >
-      <div className="relative flex-1 min-h-[240px] w-full overflow-hidden bg-brand-green-soft">
+      <div
+        className={`relative aspect-square w-full shrink-0 overflow-hidden ${
+          person.imageSrc ? "bg-[#f3f2ef]" : "bg-brand-green-soft"
+        }`}
+      >
         {person.imageSrc && (
           <Image
             src={person.imageSrc}
             alt={person.name}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover object-top"
+            className="object-contain"
           />
         )}
       </div>
-      <div className="flex flex-col gap-2 text-ink">
-        <h3 className="font-sans text-xl font-medium tracking-[-0.03em] sm:text-[24px]">
+      <div className="min-w-0 text-ink">
+        <h3 className={`break-words font-sans font-medium tracking-[-0.02em] ${nameSize}`}>
           {person.name}
         </h3>
-        <p className="font-sans text-sm font-normal tracking-[-0.02em] text-ink/70 sm:text-[16px]">
+        <p className={`mt-1 break-words font-sans font-normal leading-snug tracking-[-0.01em] text-ink/70 ${roleSize}`}>
           {person.role}
         </p>
       </div>
@@ -97,12 +115,12 @@ export function PeopleSection() {
   return (
     <section
       id="people"
-      className="w-full bg-surface-light px-6 py-16 text-ink md:px-16 md:py-20"
+      className="w-full bg-surface-light px-6 py-12 text-ink md:px-12 md:py-14"
     >
-      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-12 lg:gap-16">
+      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-8 lg:gap-10">
         {/* Top-Left Editorial Headline */}
-        <div className="pt-4 lg:px-8 lg:pt-12">
-          <h2 className="font-display-editorial text-3xl font-light leading-[1.3] text-ink sm:text-5xl lg:text-[64px]">
+        <div className="pt-4 lg:px-8 lg:pt-8">
+          <h2 className="font-display-editorial text-3xl font-light leading-[1.2] text-ink sm:text-4xl lg:text-[40px]">
             None of it happened in
             <br />
             spite of our people.
@@ -117,7 +135,7 @@ export function PeopleSection() {
 
         {/* Right-Aligned Intro Copy */}
         <div className="flex w-full justify-end lg:px-8">
-          <p className="max-w-[661px] text-right font-sans text-lg font-normal leading-[1.7] text-ink/70 sm:text-xl lg:text-[26px]">
+          <p className="max-w-[560px] text-right font-sans text-base font-normal leading-[1.7] text-ink/70 sm:text-[17px] lg:text-[18px]">
             UI Visuals is made of graphic designers, web designers,
             photographers, videographers, programmers, and storytellers. The
             diversity of what our members do and the generosity with which they
@@ -129,43 +147,42 @@ export function PeopleSection() {
         <div className="flex justify-center">
           <PersonCard
             person={DEVCORPS_HEAD}
-            className="h-[480px] w-full max-w-[475px] sm:h-[550px]"
+            size="large"
+            className="w-full max-w-[360px]"
           />
         </div>
 
         {/* Tier 2: Steering Leaders */}
-        <div className="mx-auto grid w-full max-w-[980px] grid-cols-1 gap-8 sm:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid w-full max-w-[640px] grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:gap-8">
           {STEERING_LEADERS.map((leader) => (
             <PersonCard
               key={leader.name}
               person={leader}
-              className="h-[460px] sm:h-[500px]"
+              size="medium"
+              className="w-full max-w-[300px]"
+              paddingClassName="p-4"
             />
           ))}
         </div>
 
         {/* Tier 3: Circle Leads */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-12">
+        <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6">
           {CIRCLE_LEADS.map((lead) => (
             <PersonCard
               key={lead.name}
               person={lead}
-              className="h-[420px] sm:h-[450px]"
+              size="medium"
+              className="w-full"
+              paddingClassName="p-3 sm:p-4"
             />
           ))}
         </div>
 
         {/* Tier 4: Steering Members */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
-          {STEERING_MEMBERS.map((member) => (
-            <PersonCard
-              key={member.name}
-              person={member}
-              paddingClassName="p-6"
-              className="h-[360px] sm:h-[400px]"
-            />
-          ))}
-        </div>
+        <SteeringMembersCarousel members={STEERING_MEMBERS} />
+        <p className="-mt-5 text-center font-display-editorial text-lg font-light tracking-[-0.02em] text-ink/55 sm:text-xl">
+          And many more <span className="italic text-brand-green">general members.</span>
+        </p>
       </div>
     </section>
   );

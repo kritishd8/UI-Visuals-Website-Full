@@ -35,12 +35,12 @@ export function BlogSection() {
   return (
     <section
       id="blog"
-      className="w-full bg-surface-light px-6 py-16 text-ink md:px-16 md:py-20"
+      className="w-full bg-surface-light px-6 py-12 text-ink md:px-12 md:py-14"
     >
-      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-12 lg:gap-16">
+      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-8 lg:gap-10">
         {/* Header Row + CTA */}
-        <div className="flex flex-col justify-between gap-8 pt-4 md:flex-row md:items-end lg:px-8 lg:pt-12">
-          <h2 className="font-display-editorial text-3xl font-light leading-[1.3] text-ink sm:text-5xl lg:text-[64px]">
+        <div className="flex flex-col justify-between gap-6 pt-4 md:flex-row md:items-end lg:px-8 lg:pt-8">
+          <h2 className="font-display-editorial text-3xl font-light leading-[1.2] text-ink sm:text-4xl lg:text-[40px]">
             The story doesn&apos;t end here.
             <br />
             <span className="italic text-brand-green">
@@ -50,33 +50,33 @@ export function BlogSection() {
 
           <Link
             href="/blogs"
-            className="inline-flex shrink-0 items-center justify-center self-start border-[1.6px] border-ink/10 bg-brand-green px-[25.6px] py-[12.8px] font-sans text-lg font-medium tracking-[0.448px] text-ink-inverse transition-opacity hover:opacity-90 md:self-auto sm:text-[22.4px]"
+            className="inline-flex shrink-0 items-center justify-center self-start border border-ink/10 bg-brand-green px-4 py-2.5 font-sans text-sm font-medium tracking-[0.2px] text-ink-inverse transition-opacity hover:opacity-90 md:self-auto"
           >
             Explore all our blogs →
           </Link>
         </div>
 
         {/* 3-Column Blog Cards */}
-        <div className="grid grid-cols-1 gap-8 py-4 lg:grid-cols-3 lg:py-8">
+        <div className="grid grid-cols-1 gap-5 py-4 lg:grid-cols-3">
           {BLOG_POSTS.map((post) => (
             <article
               key={post.title}
-              className="flex min-h-[540px] flex-col gap-8 border border-ink/10 bg-surface-light p-8 lg:min-h-[600px]"
+              className="flex min-h-[380px] flex-col gap-5 border border-ink/10 bg-surface-light p-5"
             >
               <div
                 aria-hidden="true"
-                className="h-[249px] w-full shrink-0 bg-brand-green-soft"
+                className="h-[160px] w-full shrink-0 bg-brand-green-soft"
               />
 
-              <p className="font-sans text-base font-normal tracking-[-0.32px] text-ink/50">
+              <p className="font-sans text-xs font-normal tracking-[-0.2px] text-ink/50">
                 {post.date}
               </p>
 
-              <div className="flex flex-col gap-4 text-ink">
-                <h3 className="font-sans text-xl font-medium leading-snug tracking-[-0.03em] sm:text-[24px]">
+              <div className="flex flex-col gap-3 text-ink">
+                <h3 className="font-sans text-base font-medium leading-snug tracking-[-0.02em] sm:text-[18px]">
                   {post.title}
                 </h3>
-                <p className="font-sans text-base font-normal leading-relaxed tracking-[-0.32px] text-ink/70">
+                <p className="font-sans text-sm font-normal leading-[1.6] tracking-[-0.1px] text-ink/70">
                   {post.excerpt}
                 </p>
               </div>

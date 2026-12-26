@@ -33,10 +33,10 @@ const QUOTES: QuoteItem[] = [
 
 export function TestimonialsSection() {
   return (
-    <section className="w-full bg-surface-dark px-6 py-16 text-ink-inverse md:px-16 md:py-20">
-      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-12 lg:gap-16">
-        <div className="py-4 lg:px-8 lg:py-12">
-          <h2 className="font-display-editorial text-3xl font-light leading-[1.3] text-ink-inverse sm:text-5xl lg:text-[64px]">
+    <section className="flex min-h-[100svh] w-full items-center bg-surface-dark px-6 py-14 text-ink-inverse md:px-16 md:py-16">
+      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-8 lg:gap-10">
+        <div className="py-2 lg:px-8 lg:py-4">
+          <h2 className="font-display-editorial text-3xl font-light leading-[1.25] text-ink-inverse sm:text-4xl lg:text-[40px]">
             The truest measure of what
             <br />
             we&apos;ve built isn&apos;t the awards.
@@ -48,39 +48,39 @@ export function TestimonialsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 py-4 lg:grid-cols-3 lg:py-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           {QUOTES.map((item) => (
             <article
               key={item.name}
-              className="flex min-h-[460px] flex-col justify-between gap-8 border border-white/10 bg-white/[0.02] p-8 lg:min-h-[600px]"
+              className="flex min-h-[300px] flex-col justify-between gap-7 border border-white/10 bg-white/[0.02] p-6 lg:min-h-[320px] lg:p-7"
             >
               <div className="flex flex-col gap-8">
                 <span
                   aria-hidden="true"
-                  className="font-sans text-[64px] font-black leading-[40px] text-brand-green"
+                  className="font-sans text-[44px] font-black leading-[32px] text-brand-green"
                 >
                   “
                 </span>
-                <p className="font-sans text-lg font-normal italic leading-[1.7] tracking-[0.48px] text-ink-inverse/70 sm:text-xl xl:text-[24px]">
+                <p className="font-sans text-base font-normal italic leading-[1.65] tracking-[0.2px] text-ink-inverse/70 sm:text-[17px] xl:text-[18px]">
                   {item.quote}
                 </p>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="relative size-[67.5px] shrink-0 overflow-hidden rounded-full border-[1.5px] border-brand-green bg-brand-green">
+                <div className="relative size-12 shrink-0 overflow-hidden rounded-full border-[1.5px] border-brand-green bg-brand-green">
                   <Image
                     src={item.avatarSrc}
                     alt={item.name}
                     fill
-                    sizes="68px"
+                    sizes="48px"
                     className="object-cover"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <p className="font-sans text-xl font-medium tracking-[-0.03em] text-ink-inverse sm:text-[24px]">
+                  <p className="font-sans text-base font-medium tracking-[-0.03em] text-ink-inverse sm:text-[17px]">
                     {item.name}
                   </p>
-                  <p className="font-sans text-sm font-normal tracking-[-0.02em] text-ink-inverse/70 sm:text-[16px]">
+                  <p className="font-sans text-xs font-normal tracking-[-0.02em] text-ink-inverse/70 sm:text-[13px]">
                     {item.role}
                   </p>
                 </div>

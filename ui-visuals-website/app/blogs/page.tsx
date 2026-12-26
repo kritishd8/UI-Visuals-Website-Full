@@ -22,9 +22,9 @@ function BlogsListFallback() {
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="h-[460px] animate-pulse border border-ink/10 bg-surface-light p-8"
+            className="h-[380px] animate-pulse border border-ink/10 bg-surface-light p-5"
           >
-            <div className="h-[220px] w-full bg-brand-green-soft" />
+            <div className="h-[160px] w-full bg-brand-green-soft" />
           </div>
         ))}
       </div>
@@ -36,7 +36,7 @@ export default function BlogsPage() {
   return (
     <div className="w-full bg-surface-light text-ink">
       {/* Blog Hero */}
-      <section className="w-full border-b border-ink/10 bg-surface-light px-6 pt-[calc(var(--nav-height)+4rem)] pb-16 md:px-16">
+      <section className="w-full border-b border-ink/10 bg-surface-light px-6 pt-[calc(var(--nav-height)+2.5rem)] pb-12 md:px-12">
         <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-8">
           <nav
             aria-label="Breadcrumb"
@@ -49,14 +49,14 @@ export default function BlogsPage() {
             <span>Blog</span>
           </nav>
 
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end lg:gap-16">
-            <h1 className="font-display-editorial text-4xl font-light leading-[1.18] tracking-[-0.01em] text-ink sm:text-5xl lg:text-[64px]">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-10">
+            <h1 className="font-display-editorial text-3xl font-light leading-[1.2] tracking-[-0.01em] text-ink sm:text-4xl lg:text-[40px]">
               Stories, written
               <br />
               <span className="italic text-brand-green">as we build them.</span>
             </h1>
 
-            <p className="max-w-[460px] font-sans text-[17px] font-normal leading-[1.7] tracking-[-0.17px] text-ink/70">
+            <p className="max-w-[420px] font-sans text-[15px] font-normal leading-[1.7] tracking-[-0.1px] text-ink/70">
               Initiatives, events, projects and everything in between the
               honest, unpolished record of what UI Visuals has been up to. New
               posts roughly every two weeks.

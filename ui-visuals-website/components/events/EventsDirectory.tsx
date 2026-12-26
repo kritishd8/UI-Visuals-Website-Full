@@ -72,7 +72,7 @@ export function EventsDirectory({
               {featuredEvent.meta}
             </p>
             <h2
-              className="font-display-editorial text-[40px] font-light leading-normal text-ink-inverse"
+              className="font-display-editorial text-[32px] font-light leading-normal text-ink-inverse"
               style={{ fontVariationSettings: '"SOFT" 0, "WONK" 1' }}
             >
               {featuredEvent.name}

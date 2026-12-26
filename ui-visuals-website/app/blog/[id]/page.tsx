@@ -35,7 +35,7 @@ function renderArticleBlock(block: BlogBlock, index: number) {
       return (
         <h2
           key={index}
-          className="font-display-editorial text-2xl font-light leading-[1.3] text-ink sm:text-[32px]"
+          className="font-display-editorial text-xl font-light leading-[1.3] text-ink sm:text-2xl"
         >
           {block.text}
         </h2>
@@ -44,7 +44,7 @@ function renderArticleBlock(block: BlogBlock, index: number) {
       return (
         <blockquote
           key={index}
-          className="border-l-2 border-brand-green py-1 pl-7 font-display-editorial text-xl font-light italic leading-[1.4] text-ink/85 sm:text-[24px]"
+          className="border-l-2 border-brand-green py-1 pl-5 font-display-editorial text-lg font-light italic leading-[1.4] text-ink/85 sm:text-xl"
         >
           {block.text}
         </blockquote>
@@ -58,7 +58,7 @@ function renderArticleBlock(block: BlogBlock, index: number) {
                 {item.number}
               </span>
               <div className="flex flex-1 flex-col gap-1">
-                <p className="font-sans text-[17px] font-medium text-ink">
+        <p className="font-sans text-[15px] font-medium text-ink">
                   {item.title}
                 </p>
                 <p className="font-sans text-[15px] font-normal leading-[1.6] text-ink/70">
@@ -74,7 +74,7 @@ function renderArticleBlock(block: BlogBlock, index: number) {
       return (
         <p
           key={index}
-          className="font-sans text-[17px] font-normal leading-[1.75] tracking-[-0.17px] text-ink/80"
+          className="font-sans text-[15px] font-normal leading-[1.75] tracking-[-0.1px] text-ink/80"
         >
           {block.text}
         </p>
@@ -97,7 +97,7 @@ async function BlogDetailContent({
   return (
     <article className="w-full bg-surface-light text-ink">
       {/* Article Header */}
-      <header className="w-full bg-surface-light px-6 pt-[calc(var(--nav-height)+4rem)] pb-12 md:px-16">
+      <header className="w-full bg-surface-light px-6 pt-[calc(var(--nav-height)+2.5rem)] pb-10 md:px-12">
         <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-6">
           <nav
             aria-label="Breadcrumb"
@@ -117,7 +117,7 @@ async function BlogDetailContent({
             <span>{post.breadcrumbLabel}</span>
           </nav>
 
-          <h1 className="font-display-editorial text-4xl font-light leading-[1.22] tracking-[-0.01em] text-ink sm:text-5xl lg:text-[56px]">
+          <h1 className="font-display-editorial text-3xl font-light leading-[1.2] tracking-[-0.01em] text-ink sm:text-4xl lg:text-[40px]">
             {post.titlePrefix}
             {post.titleHighlight && (
               <>
@@ -146,8 +146,8 @@ async function BlogDetailContent({
       </header>
 
       {/* Hero Media */}
-      <div className="w-full px-6 py-8 md:px-16">
-        <div className="relative mx-auto h-[320px] w-full max-w-[760px] overflow-hidden bg-brand-green-soft sm:h-[460px] lg:h-[600px]">
+      <div className="w-full px-6 py-6 md:px-12">
+        <div className="relative mx-auto h-[260px] w-full max-w-[760px] overflow-hidden bg-brand-green-soft sm:h-[360px] lg:h-[440px]">
           {post.imageSrc && (
             <Image
               src={post.imageSrc}

@@ -26,7 +26,7 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="UI Visuals Home"
-          className="absolute left-1/2 top-[25px] block h-[96px] w-[120px] -translate-x-1/2 shrink-0"
+          className="absolute left-1/2 top-3 block h-16 w-20 -translate-x-1/2 shrink-0 sm:top-[25px] sm:h-16 sm:w-20"
         >
           <Image
             src={
@@ -53,7 +53,7 @@ export function Navbar() {
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className={`font-sans text-[18px] font-normal leading-normal tracking-[0.02em] whitespace-nowrap transition-colors hover:text-brand-green ${
+                  className={`font-sans text-xs font-normal leading-normal tracking-[0.02em] whitespace-nowrap transition-colors hover:text-brand-green ${
                     isActive
                       ? "text-brand-green"
                       : isDarkPage
@@ -120,7 +120,7 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`block font-sans text-[18px] font-normal tracking-[0.02em] transition-colors hover:text-brand-green ${
+                  className={`block font-sans text-base font-normal tracking-[0.02em] transition-colors hover:text-brand-green ${
                     isDarkPage ? "text-ink-inverse" : "text-ink"
                   }`}
                 >

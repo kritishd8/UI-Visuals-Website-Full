@@ -61,8 +61,13 @@
   --container-canvas: var(--container-max);
 }
 
-html {
-  scroll-behavior: smooth;
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -74,6 +79,123 @@ body {
 /* Fraunces stylistic & variable axis defaults from Figma */
 .font-display-editorial {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-variation-settings: "SOFT" 0, "WONK" 1;
   font-feature-settings: "ss01" 1;
+}
+
+.font-display-hero {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  font-feature-settings: "ss01" 1;
+}
+
+.footer-text-hover__highlight {
+  --reveal-radius: 0px;
+  --reveal-core: 0px;
+  -webkit-mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--hover-x, 50%) var(--hover-y, 50%),
+    #000 var(--reveal-core),
+    transparent var(--reveal-radius)
+  );
+  mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--hover-x, 50%) var(--hover-y, 50%),
+    #000 var(--reveal-core),
+    transparent var(--reveal-radius)
+  );
+  transition: --reveal-radius 220ms ease-out, --reveal-core 220ms ease-out;
+}
+
+.footer-text-hover__highlight.is-active {
+  --reveal-radius: 150px;
+  --reveal-core: 70px;
+}
+
+@property --reveal-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --reveal-core {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.story-orbit {
+  transform-origin: center;
+  animation: story-orbit-outer-breathe 8s ease-in-out infinite;
+}
+
+.story-orbit__inner {
+  transform-origin: center;
+  animation: story-orbit-inner-breathe 8s ease-in-out infinite;
+}
+
+.follow-grid-cell {
+  animation: follow-grid-pulse 6.8s ease-in-out infinite;
+}
+
+.follow-center-outline {
+  transform-origin: center;
+  animation: follow-center-breathe 7.4s ease-in-out infinite;
+}
+
+@keyframes story-orbit-outer-breathe {
+  0%,
+  100% {
+    transform: scale(0.99);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes story-orbit-inner-breathe {
+  0%,
+  100% {
+    transform: scale(1.0303);
+  }
+
+  50% {
+    transform: scale(0.9706);
+  }
+}
+
+@keyframes follow-grid-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+
+  32% {
+    opacity: 1;
+  }
+
+  64% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes follow-center-breathe {
+  0%,
+  100% {
+    scale: 0.96;
+  }
+
+  50% {
+    scale: 1.035;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-orbit,
+  .story-orbit__inner,
+  .follow-grid-cell,
+  .follow-center-outline {
+    animation: none;
+  }
 }

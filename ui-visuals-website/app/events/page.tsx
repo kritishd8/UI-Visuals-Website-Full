@@ -41,7 +41,7 @@ export default function EventsPage() {
   return (
     <div className="w-full bg-surface-light">
       {/* Hero */}
-      <section className="w-full border-b border-ink/10 bg-surface-light px-6 pb-16 pt-[calc(var(--nav-height)+4rem)] md:px-16">
+      <section className="w-full border-b border-ink/10 bg-surface-light px-6 pb-12 pt-[calc(var(--nav-height)+2.5rem)] md:px-12">
         <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-6">
           {/* Breadcrumb */}
           <nav
@@ -63,11 +63,11 @@ export default function EventsPage() {
           </nav>
 
           {/* Hero row */}
-          <div className="flex flex-col items-end gap-16 overflow-hidden lg:flex-row">
+          <div className="flex flex-col items-end gap-8 overflow-hidden lg:flex-row">
             {/* Headline */}
             <div className="min-w-0 flex-1">
               <h1
-                className="font-display-editorial text-4xl font-light leading-[1.22] text-ink sm:text-5xl lg:text-[56px]"
+                className="font-display-editorial text-3xl font-light leading-[1.2] text-ink sm:text-4xl lg:text-[40px]"
                 style={{ fontVariationSettings: '"SOFT" 0, "WONK" 1' }}
               >
                 Where the community
@@ -79,7 +79,7 @@ export default function EventsPage() {
             </div>
 
             {/* Subtext */}
-            <p className="w-full shrink-0 font-sans text-[17px] font-normal leading-[1.7] tracking-[0.34px] text-ink/70 lg:w-[460px]">
+            <p className="w-full shrink-0 font-sans text-[15px] font-normal leading-[1.7] tracking-[0.1px] text-ink/70 lg:w-[400px]">
               Hackathons, competitions, ceremonies and everything DesignXplore
               has grown into. Every event UI Visuals has run, in one place.
             </p>

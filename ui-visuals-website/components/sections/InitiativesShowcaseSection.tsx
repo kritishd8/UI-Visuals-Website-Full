@@ -29,12 +29,12 @@ export function InitiativesShowcaseSection() {
   return (
     <section
       id="initiatives"
-      className="w-full bg-surface-light px-6 py-16 text-ink md:px-16 md:py-20"
+      className="w-full bg-surface-light px-6 py-12 text-ink md:px-12 md:py-14"
     >
-      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-12 lg:gap-16">
+      <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-8 lg:gap-10">
         {/* Top-Left Editorial Callout */}
-        <div className="max-w-3xl pt-4 lg:px-8 lg:pt-16">
-          <h2 className="font-display-editorial text-2xl font-light leading-[1.3] text-ink sm:text-3xl lg:text-[40px]">
+        <div className="max-w-3xl pt-4 lg:px-8 lg:pt-8">
+          <h2 className="font-display-editorial text-2xl font-light leading-[1.3] text-ink sm:text-3xl lg:text-[28px]">
             Winning Community of the Year
             <br />
             didn&apos;t just feel good.
@@ -45,7 +45,7 @@ export function InitiativesShowcaseSection() {
 
         {/* Right-Aligned Intro Copy */}
         <div className="flex w-full justify-end lg:px-8">
-          <p className="max-w-[659px] text-right font-sans text-lg font-normal leading-[1.7] text-ink/70 sm:text-xl lg:text-[26px]">
+          <p className="max-w-[560px] text-right font-sans text-sm font-normal leading-[1.65] text-ink/70 sm:text-[15px] lg:text-[15px]">
             Winning Community of the Year came with prize money. The community
             put it toward something worthy of it.{" "}
             <span className="italic text-brand-green">DesignXplore</span>, a
@@ -55,7 +55,7 @@ export function InitiativesShowcaseSection() {
         </div>
 
         {/* 3-Column Event Cards */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {DESIGNXPLORE_EVENTS.map((event) => (
             <EventCard
               key={event.title}
@@ -68,8 +68,8 @@ export function InitiativesShowcaseSection() {
         </div>
 
         {/* Bottom Featured Banner Card: कलाक्रम */}
-        <article className="grid grid-cols-1 items-center gap-8 border border-ink/10 bg-surface-light p-8 lg:grid-cols-2 lg:gap-16">
-          <div className="relative h-[280px] w-full overflow-hidden bg-[#ebebeb] sm:h-[360px] lg:h-[436px]">
+        <article className="grid grid-cols-1 items-center gap-6 border border-ink/10 bg-surface-light p-5 sm:p-6 lg:grid-cols-2 lg:gap-10">
+          <div className="relative h-[240px] w-full overflow-hidden bg-[#ebebeb] sm:h-[300px] lg:h-[340px]">
             <Image
               src="/images/event-kalakram.png"
               alt="कलाक्रम closing ceremony with live musical performance"
@@ -80,10 +80,10 @@ export function InitiativesShowcaseSection() {
           </div>
 
           <div className="flex flex-col gap-4 text-ink">
-            <h3 className="font-display-editorial text-2xl font-normal leading-normal sm:text-[32px]">
+            <h3 className="font-display-editorial text-xl font-normal leading-[1.25] sm:text-2xl">
               कलाक्रम
             </h3>
-            <p className="max-w-[554px] font-sans text-[17px] font-normal leading-[1.7] tracking-[0.34px] text-ink/70">
+            <p className="max-w-[554px] font-sans text-[13px] font-normal leading-[1.6] tracking-[0.01em] text-ink/70">
               The closing ceremony, कलाक्रम, was a vibrant conclusion to the
               DesignXplore journey. Featuring live musical performances by the
               band “Kutumba” and filled with celebration, it welcomed all

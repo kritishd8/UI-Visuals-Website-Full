@@ -20,8 +20,8 @@ export function BlogCard({
   href = "/blogs",
 }: BlogCardProps) {
   return (
-    <article className="flex h-full flex-col gap-8 border border-ink/10 bg-surface-light p-8">
-      <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-brand-green-soft">
+    <article className="flex h-full flex-col gap-5 border border-ink/10 bg-surface-light p-5">
+      <div className="relative h-[160px] w-full shrink-0 overflow-hidden bg-brand-green-soft">
         {imageSrc && (
           <Image
             src={imageSrc}
@@ -38,12 +38,12 @@ export function BlogCard({
         )}
       </div>
 
-      <p className="font-sans text-[16px] font-normal tracking-[-0.32px] text-ink/50">
+      <p className="font-sans text-xs font-normal tracking-[-0.2px] text-ink/50">
         {date}
       </p>
 
-      <div className="flex flex-col gap-4 text-ink">
-        <h2 className="font-sans text-[24px] font-medium leading-[1.35] tracking-[-0.72px]">
+      <div className="flex flex-col gap-3 text-ink">
+        <h2 className="font-sans text-lg font-medium leading-[1.35] tracking-[-0.3px]">
           {title}
         </h2>
         <p className="font-sans text-[15px] font-normal leading-[1.6] text-ink/70">

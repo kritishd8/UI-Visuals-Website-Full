@@ -43,7 +43,7 @@ async function EventDetailContent({
   return (
     <article className="w-full bg-surface-light text-ink">
       {/* Event Header */}
-      <header className="w-full bg-surface-light px-6 pt-[calc(var(--nav-height)+4rem)] pb-12 md:px-16">
+      <header className="w-full bg-surface-light px-6 pt-[calc(var(--nav-height)+2.5rem)] pb-10 md:px-12">
         <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-6">
           <nav
             aria-label="Breadcrumb"
@@ -63,7 +63,7 @@ async function EventDetailContent({
             <span>{event.breadcrumbLabel}</span>
           </nav>
 
-          <h1 className="font-display-editorial text-4xl font-light leading-[1.22] tracking-[-0.01em] text-ink sm:text-5xl lg:text-[56px]">
+          <h1 className="font-display-editorial text-3xl font-light leading-[1.2] tracking-[-0.01em] text-ink sm:text-4xl lg:text-[40px]">
             {event.titlePrefix}
             {event.titleHighlight && (
               <>
@@ -92,8 +92,8 @@ async function EventDetailContent({
       </header>
 
       {/* Hero Media */}
-      <div className="w-full px-6 py-8 md:px-16">
-        <div className="relative mx-auto h-[320px] w-full max-w-[760px] overflow-hidden bg-brand-green-soft sm:h-[460px] lg:h-[600px]">
+      <div className="w-full px-6 py-6 md:px-12">
+        <div className="relative mx-auto h-[260px] w-full max-w-[760px] overflow-hidden bg-brand-green-soft sm:h-[360px] lg:h-[440px]">
           {event.imageSrc && (
             <Image
               src={event.imageSrc}
@@ -109,7 +109,7 @@ async function EventDetailContent({
       {/* Stats Strip */}
       <section
         aria-label="Event summary"
-        className="w-full border-b border-ink/10 bg-surface-light px-6 md:px-16"
+        className="w-full border-b border-ink/10 bg-surface-light px-6 md:px-12"
       >
         <div className="mx-auto grid max-w-[760px] grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
           {event.stats.map((stat, index) => (
@@ -126,7 +126,7 @@ async function EventDetailContent({
               <span className="font-sans text-[12px] font-semibold tracking-[0.72px] text-ink/40 uppercase">
                 {stat.label}
               </span>
-              <span className="font-display-editorial text-[26px] font-light leading-normal text-ink">
+              <span className="font-display-editorial text-xl font-light leading-normal text-ink">
                 {stat.value}
               </span>
             </div>
@@ -135,16 +135,16 @@ async function EventDetailContent({
       </section>
 
       {/* Overview & Sub-events Reading Column */}
-      <div className="w-full px-6 pt-16 pb-8 md:px-16">
+      <div className="w-full px-6 pt-12 pb-8 md:px-12">
         <div className="mx-auto flex max-w-[760px] flex-col gap-6">
-          <h2 className="font-display-editorial text-2xl font-light leading-[1.3] text-ink sm:text-[32px]">
+          <h2 className="font-display-editorial text-xl font-light leading-[1.3] text-ink sm:text-2xl">
             Overview
           </h2>
-          <p className="font-sans text-[17px] font-normal leading-[1.75] tracking-[-0.17px] text-ink/80">
+          <p className="font-sans text-[15px] font-normal leading-[1.75] tracking-[-0.1px] text-ink/80">
             {event.overview}
           </p>
 
-          <h2 className="pt-2 font-display-editorial text-2xl font-light leading-[1.3] text-ink sm:text-[32px]">
+          <h2 className="pt-2 font-display-editorial text-xl font-light leading-[1.3] text-ink sm:text-2xl">
             {event.highlightsHeading}
           </h2>
 
@@ -158,8 +158,8 @@ async function EventDetailContent({
                   <p
                     className={
                       item.editorialTitle
-                        ? "font-display-editorial text-[22px] font-normal leading-normal text-ink"
-                        : "font-sans text-[19px] font-medium leading-normal text-ink"
+                        ? "font-display-editorial text-lg font-normal leading-normal text-ink"
+                        : "font-sans text-base font-medium leading-normal text-ink"
                     }
                   >
                     {item.title}

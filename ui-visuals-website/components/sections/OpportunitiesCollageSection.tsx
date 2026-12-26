@@ -34,9 +34,9 @@ function CollageTile({
 
 export function OpportunitiesCollageSection() {
   return (
-    <section className="w-full overflow-hidden bg-surface-light py-16 text-ink md:py-20">
+    <section className="w-full overflow-hidden bg-surface-light py-12 text-ink md:py-14">
       <div className="mx-auto max-w-[var(--container-canvas)] px-6 md:px-16">
-        <h2 className="py-8 text-center font-display-editorial text-4xl font-light leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl lg:py-16 lg:text-[64px] xl:text-[80px]">
+        <h2 className="py-6 text-center font-display-editorial text-3xl font-light leading-[1.15] tracking-[-0.03em] text-ink sm:text-4xl lg:py-10 lg:text-[40px]">
           We stopped waiting for opportunities
           <br className="hidden sm:inline" /> and started{" "}
           <span className="italic text-brand-green">creating them.</span>
@@ -50,8 +50,8 @@ export function OpportunitiesCollageSection() {
           <CollageTile
             src="/images/collage-left-outer.png"
             alt="Pottery and hands-on craft workshop"
-            className="size-[260px] xl:size-[350px]"
-            sizes="350px"
+            className="size-[220px] xl:size-[260px]"
+            sizes="260px"
           />
         </div>
 
@@ -60,14 +60,14 @@ export function OpportunitiesCollageSection() {
           <CollageTile
             src="/images/collage-left-top.png"
             alt="Design award presentation"
-            className="h-[220px] w-[240px] xl:h-[271px] xl:w-[300px]"
-            sizes="300px"
+            className="h-[180px] w-[200px] xl:h-[220px] xl:w-[240px]"
+            sizes="240px"
           />
           <CollageTile
             src="/images/collage-left-bottom.png"
             alt="Community gathering and live session"
-            className="h-[220px] w-[240px] xl:h-[270px] xl:w-[300px]"
-            sizes="300px"
+            className="h-[180px] w-[200px] xl:h-[220px] xl:w-[240px]"
+            sizes="240px"
           />
         </div>
 
@@ -76,8 +76,8 @@ export function OpportunitiesCollageSection() {
           <CollageTile
             src="/images/collage-center.png"
             alt="UI Visuals team at CodeBrisk"
-            className="h-[440px] w-[360px] xl:h-[550px] xl:w-[450px]"
-            sizes="450px"
+            className="h-[360px] w-[300px] xl:h-[420px] xl:w-[350px]"
+            sizes="350px"
           />
         </div>
 
@@ -86,14 +86,14 @@ export function OpportunitiesCollageSection() {
           <CollageTile
             src="/images/collage-right-top.png"
             alt="Community outreach group photo"
-            className="h-[170px] w-[240px] xl:h-[200px] xl:w-[300px]"
-            sizes="300px"
+            className="h-[145px] w-[200px] xl:h-[170px] xl:w-[240px]"
+            sizes="240px"
           />
           <CollageTile
             src="/images/collage-right-bottom.png"
             alt="Students showcasing collaborative artwork"
-            className="h-[275px] w-[240px] xl:h-[341px] xl:w-[300px]"
-            sizes="300px"
+            className="h-[230px] w-[200px] xl:h-[270px] xl:w-[240px]"
+            sizes="240px"
           />
         </div>
 
@@ -102,8 +102,8 @@ export function OpportunitiesCollageSection() {
           <CollageTile
             src="/images/collage-right-outer.png"
             alt="Children holding handmade craft frames"
-            className="size-[340px] xl:size-[450px]"
-            sizes="450px"
+            className="size-[260px] xl:size-[320px]"
+            sizes="320px"
           />
         </div>
       </div>

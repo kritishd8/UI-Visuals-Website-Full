@@ -46,7 +46,7 @@ export default function AlumniPage() {
   return (
     <div className="w-full bg-surface-dark text-ink-inverse">
       {/* Alumni Hero */}
-      <section className="w-full bg-surface-dark px-6 pt-[calc(var(--nav-height)+4rem)] pb-16 md:px-16">
+      <section className="w-full bg-surface-dark px-6 pt-[calc(var(--nav-height)+2.5rem)] pb-12 md:px-12">
         <div className="mx-auto flex max-w-[var(--container-canvas)] flex-col gap-6">
           <nav
             aria-label="Breadcrumb"
@@ -66,7 +66,7 @@ export default function AlumniPage() {
             <span>Alumni</span>
           </nav>
 
-          <h1 className="font-display-editorial text-4xl font-light leading-[1.3] text-ink-inverse sm:text-5xl lg:text-[56px]">
+          <h1 className="font-display-editorial text-3xl font-light leading-[1.2] text-ink-inverse sm:text-4xl lg:text-[40px]">
             They built this community.
             <br />
             Now they&apos;re{" "}
@@ -75,7 +75,7 @@ export default function AlumniPage() {
             </span>
           </h1>
 
-          <p className="max-w-[620px] font-sans text-[17px] font-normal leading-[1.7] text-white/60">
+          <p className="max-w-[560px] font-sans text-[15px] font-normal leading-[1.7] text-white/60">
             Every graduate of UI Visuals, wherever they&apos;ve landed. Reach
             out on LinkedIn or Instagram if you&apos;d like to connect.
           </p>
@@ -83,7 +83,7 @@ export default function AlumniPage() {
       </section>
 
       {/* Alumni 3-Column Grid */}
-      <section className="w-full bg-surface-dark px-6 py-16 md:px-16">
+      <section className="w-full bg-surface-dark px-6 py-12 md:px-12">
         <Suspense fallback={<AlumniGridFallback />}>
           <AlumniGrid />
         </Suspense>

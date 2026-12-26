@@ -14,8 +14,8 @@ export function EventCard({
   imageAlt,
 }: EventCardProps) {
   return (
-    <article className="flex h-full flex-col gap-8 border border-ink/10 bg-surface-light p-8">
-      <div className="relative h-[254px] w-full shrink-0 overflow-hidden bg-[#ebebeb]">
+    <article className="flex h-full flex-col gap-5 border border-ink/10 bg-surface-light p-5">
+      <div className="relative h-[180px] w-full shrink-0 overflow-hidden bg-[#ebebeb]">
         <Image
           src={imageSrc}
           alt={imageAlt}
@@ -25,11 +25,11 @@ export function EventCard({
         />
       </div>
 
-      <div className="flex flex-col gap-4 text-ink">
-        <h3 className="font-display-editorial text-2xl font-normal leading-normal sm:text-[32px]">
+      <div className="flex flex-col gap-2 text-ink">
+        <h3 className="font-display-editorial text-xl font-normal leading-[1.25] sm:text-2xl">
           {title}
         </h3>
-        <p className="font-sans text-[17px] font-normal leading-[1.7] tracking-[0.34px] text-ink/70">
+        <p className="font-sans text-[13px] font-normal leading-[1.6] tracking-[0.01em] text-ink/70">
           {description}
         </p>
       </div>

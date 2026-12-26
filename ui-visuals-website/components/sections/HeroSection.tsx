@@ -13,7 +13,13 @@ const CORNER_CELLS = [
   { col: 2, row: 2, border: "border-l border-t" },
 ] as const;
 
-function CornerGridPattern({ className = "" }: { className?: string }) {
+function CornerGridPattern({
+  className = "",
+  delayOffset = 0,
+}: {
+  className?: string;
+  delayOffset?: number;
+}) {
   return (
     <div
       aria-hidden="true"
@@ -22,10 +28,11 @@ function CornerGridPattern({ className = "" }: { className?: string }) {
       {CORNER_CELLS.map((cell, idx) => (
         <div
           key={idx}
-          className={`absolute size-[100px] border-brand-green ${cell.border}`}
+          className={`follow-grid-cell absolute size-[100px] border-brand-green ${cell.border}`}
           style={{
             left: `${cell.col * 100}px`,
             top: `${cell.row * 100}px`,
+            animationDelay: `${delayOffset + idx * 430}ms`,
           }}
         />
       ))}
@@ -37,7 +44,11 @@ export function HeroSection() {
   return (
     <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-surface-light px-6 pt-[var(--nav-height)] pb-12">
       {/* Subtle Background Photo + Multi-directional White Fade */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div
+        aria-hidden="true"
+        data-scroll-parallax
+        className="pointer-events-none absolute inset-0"
+      >
         <Image
           src="/images/hero-bg.png"
           alt=""
@@ -56,7 +67,10 @@ export function HeroSection() {
       </div>
 
       {/* Corner Green Grid Accents */}
-      <CornerGridPattern className="left-0 top-0" />
+      <CornerGridPattern
+        className="left-0 top-0 z-10 xl:z-[60]"
+        delayOffset={700}
+      />
       <CornerGridPattern className="bottom-0 right-0 rotate-180" />
 
       {/* Centered Tilted Square Outline */}
@@ -64,39 +78,42 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
       >
-        <div className="size-[340px] rotate-[5deg] border border-brand-green opacity-30 sm:size-[500px] lg:size-[640px] xl:size-[703.5px]" />
+        <div className="follow-center-outline size-[300px] rotate-[5deg] border border-brand-green opacity-30 sm:size-[420px] lg:size-[480px] xl:size-[480px]" />
       </div>
 
       {/* Main Hero Copy */}
-      <div className="relative z-10 mx-auto flex max-w-[1160px] flex-col items-center text-center">
-        <h1 className="font-display-editorial text-5xl font-light leading-[1.02] tracking-[-0.03em] text-ink sm:text-7xl md:text-8xl lg:text-[124px] xl:text-[160px]">
-          <span className="block">“Leading Through</span>
+      <div
+        data-motion-hero
+        className="relative z-10 mx-auto flex max-w-[1500px] translate-y-2 flex-col items-center text-center lg:translate-y-12"
+      >
+        <h1 className="font-display-hero text-[clamp(38px,6.25vw,160px)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
+          <span className="block sm:whitespace-nowrap">“Leading Through</span>
           <span className="block italic">
-            <span className="text-brand-green">Design.</span>
+            <span className="text-brand-green">Visuals.</span>
             <span className="text-ink">”</span>
           </span>
         </h1>
 
-        <p className="mt-10 max-w-2xl font-sans text-base font-light leading-[1.4] text-ink sm:mt-14 sm:text-lg lg:text-[21px]">
+        <p className="mt-8 max-w-2xl font-sans text-sm font-light leading-[1.5] text-ink sm:mt-10 sm:text-base lg:mt-16 lg:text-[17px]">
           A creative community where visuals aren’t just practised
           <br className="hidden sm:inline" /> they’re lived, challenged, and shared.
         </p>
-      </div>
 
-      {/* Scroll Indicator */}
-      <Link
-        href="#story"
-        aria-label="Scroll to our story"
-        className="group relative z-10 mt-14 flex flex-col items-center gap-2.5 sm:mt-16"
-      >
-        <span className="font-sans text-[14.4px] font-medium uppercase tracking-[1.152px] text-ink/70 transition-colors group-hover:text-brand-green">
-          Scroll
-        </span>
-        <span
-          aria-hidden="true"
-          className="h-[60px] w-[1.25px] bg-gradient-to-b from-brand-green to-brand-green-soft opacity-70 transition-opacity group-hover:opacity-100"
-        />
-      </Link>
+        {/* Scroll Indicator */}
+        <Link
+          href="#story"
+          aria-label="Scroll to our story"
+          className="group relative z-10 mt-10 flex flex-col items-center gap-2.5 sm:mt-12"
+        >
+          <span className="font-sans text-[11px] font-medium uppercase tracking-[1px] text-ink/70 transition-colors group-hover:text-brand-green">
+            Scroll
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-10 w-px bg-gradient-to-b from-brand-green to-brand-green-soft opacity-70 transition-opacity group-hover:opacity-100"
+          />
+        </Link>
+      </div>
     </section>
   );
 }

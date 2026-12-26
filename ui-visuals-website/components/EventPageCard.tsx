@@ -26,7 +26,7 @@ export function EventPageCard({
   const inner = (
     <>
       {/* Media */}
-      <div className="relative h-[240px] w-full shrink-0 overflow-hidden bg-[#eff8e7]">
+      <div className="relative h-[180px] w-full shrink-0 overflow-hidden bg-[#eff8e7]">
         {imageSrc && (
           <Image
             src={imageSrc}
@@ -41,15 +41,15 @@ export function EventPageCard({
       {/* Body */}
       <div className="flex flex-col gap-3 text-ink">
         <h3
-          className="font-display-editorial text-[28px] font-normal leading-normal text-ink"
+          className="font-display-editorial text-xl font-normal leading-normal text-ink"
           style={{ fontVariationSettings: '"SOFT" 0, "WONK" 1' }}
         >
           {name}
         </h3>
-        <p className="font-sans text-[14px] font-medium leading-normal text-brand-green">
+        <p className="font-sans text-xs font-medium leading-normal text-brand-green">
           {meta}
         </p>
-        <p className="font-sans text-[15px] font-normal leading-[1.65] tracking-[0.3px] text-ink/70">
+        <p className="font-sans text-sm font-normal leading-[1.65] tracking-[0.1px] text-ink/70">
           {excerpt}
         </p>
       </div>
@@ -57,7 +57,7 @@ export function EventPageCard({
   );
 
   const className =
-    "flex flex-col gap-6 border border-ink/10 bg-surface-light p-8 transition-shadow hover:shadow-md";
+    "flex flex-col gap-5 border border-ink/10 bg-surface-light p-5 transition-shadow hover:shadow-md";
 
   if (href) {
     return (
